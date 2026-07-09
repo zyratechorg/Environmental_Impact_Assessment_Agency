@@ -730,7 +730,20 @@ html[dir="rtl"] .card-link:hover i {
     justify-content: center;
 }
 
+.hero .hero-btns .btn-outline {
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+.hero .hero-btns .btn-outline:hover {
+    background-color: #ffffff;
+    color: var(--color-primary);
+}
 /* Home 2 Hero: Split Layout */
+.hero-split .hero-btns {
+    justify-content: flex-start;
+}
+
 .hero-split {
     height: 100vh;
     min-height: 750px;
@@ -784,6 +797,7 @@ html[dir="rtl"] .card-link:hover i {
     box-shadow: var(--shadow-md);
     color: var(--text-primary);
     max-width: 280px;
+    z-index: 10;
 }
 
 html[dir="rtl"] .hero-badge-overlay {
@@ -2181,27 +2195,31 @@ html[dir="rtl"] .project-challenges-box {
     border-radius: var(--radius-md);
     padding: 2rem;
     display: flex;
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
     gap: 1.25rem;
     box-shadow: var(--shadow-sm);
 }
 
 .contact-icon-box {
-    width: 48px;
-    height: 48px;
-    border-radius: var(--radius-sm);
+    width: 70px;
+    height: 70px;
+    min-width: 70px;
+    min-height: 70px;
+    border-radius: 50% !important;
     background-color: var(--bg-secondary);
     color: var(--color-primary);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     flex-shrink: 0;
     margin-top: 0.25rem;
 }
 
 html[dir="rtl"] .contact-info-card {
-    flex-direction: row-reverse;
+    flex-direction: column;
 }
 
 .contact-info-card h4 {
@@ -2214,7 +2232,7 @@ html[dir="rtl"] .contact-info-card {
 
 /* Fix 5: Contact page – uniform alignment for address/phone/email content */
 .contact-info-card {
-    align-items: flex-start;
+    align-items: center;
 }
 
 .contact-info-card>div {
@@ -2229,11 +2247,11 @@ html[dir="rtl"] .contact-info-card {
 }
 
 html[dir="rtl"] .contact-info-card>div {
-    text-align: right;
+    text-align: center;
 }
 
 html[dir="ltr"] .contact-info-card>div {
-    text-align: left;
+    text-align: center;
 }
 
 .contact-info-card p {
@@ -4135,6 +4153,11 @@ html[dir="rtl"] .case-card {
 
 /* 1. Hero section: stack to single column, hide badge overlay */
 @media (max-width: 768px) {
+    .hero-split {
+        height: auto !important;
+        padding: 6rem 0 4rem 0 !important;
+    }
+
     .hero-split-grid {
         grid-template-columns: 1fr !important;
         gap: 2rem !important;
@@ -4142,6 +4165,8 @@ html[dir="rtl"] .case-card {
 
     .hero-split-image-container {
         width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
     }
 
     .hero-split-image-container img {
@@ -4151,7 +4176,14 @@ html[dir="rtl"] .case-card {
     }
 
     .hero-badge-overlay {
-        display: none !important;
+        display: block !important;
+        position: absolute !important;
+        bottom: 1rem !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 90% !important;
+        max-width: 90% !important;
+        margin-top: 0;
     }
 
     .hero-split-content h1 {
@@ -4354,7 +4386,6 @@ html[dir="rtl"] .auth-controls-wrapper {
     line-height: 1;
     margin-bottom: 0.5rem;
     background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-    -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
